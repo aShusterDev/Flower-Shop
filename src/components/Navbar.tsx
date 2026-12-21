@@ -1,158 +1,145 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useCart } from "./CartProvider";
-import { img } from "@/lib/basePath";
+import BrandLogo from "./BrandLogo";
+import { BRAND } from "@/lib/brand";
+
+const NAV_LINKS = [
+  { href: "/shop", label: "Shop" },
+  { href: "/shop?category=signature", label: "Signature" },
+  { href: "/shop?category=wedding", label: "Weddings" },
+  { href: "/about", label: "About Nadya" },
+];
 
 export default function Navbar() {
   const { totalItems } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Only pages with a full-bleed hero get the transparent navbar
-  const hasHero = pathname === "/" || pathname === "/about";
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // If no hero, always show solid navbar
-  const isTransparent = hasHero && !scrolled && !mobileOpen;
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isTransparent
-          ? "bg-transparent"
-          : "bg-white/95 backdrop-blur-md border-b border-neutral-100"
-      }`}
-    >
-      <nav className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div className="flex items-center justify-between h-[72px]">
-          {/* Left nav links */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link
-              href="/shop"
-              className={`text-[11px] tracking-[0.15em] uppercase transition-colors duration-300 ${
-                isTransparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-neutral-500 hover:text-neutral-900"
-              }`}
-            >
-              Shop
-            </Link>
-            <Link
-              href="/about"
-              className={`text-[11px] tracking-[0.15em] uppercase transition-colors duration-300 ${
-                isTransparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-neutral-500 hover:text-neutral-900"
-              }`}
-            >
-              About
-            </Link>
+    <header className="sticky top-0 left-0 right-0 z-50 bg-chalk border-b border-hairline">
+      {/* Nordic Conservatory Top Utility Strip */}
+      <div className="bg-pine text-chalk px-4 py-2 text-center">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] tracking-[0.2em] uppercase">
+          <span>Same-Day Calgary Delivery · Order by 2 PM</span>
+          <span className="opacity-35 hidden sm:inline">|</span>
+          <span>Free Local Delivery Over ${BRAND.commerce.freeDeliveryThreshold}</span>
+          <span className="opacity-35 hidden md:inline">|</span>
+          <span className="hidden md:inline">Studio Pickup During Open Hours</span>
+        </div>
+      </div>
+
+      {/* Main Architectural Hairline Header */}
+      <nav className="max-w-[1440px] mx-auto px-5 lg:px-10">
+        <div className="flex items-center justify-between h-[68px] relative">
+          {/* Left Navigation */}
+          <div className="hidden lg:flex items-center gap-7">
+            {NAV_LINKS.slice(0, 2).map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-[11px] tracking-[0.18em] uppercase transition-colors ${
+                    active ? "text-pine font-medium" : "text-sage hover:text-pine"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Center logo */}
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full overflow-hidden border border-neutral-200/50 flex-shrink-0">
-              <Image
-                src={img("/logo.jpg")}
-                alt="Calgary Blooms"
-                width={28}
-                height={28}
-                className="w-full h-full object-cover object-[50%_35%]"
-                priority
-              />
-            </div>
-            <span
-              className={`text-[13px] font-normal tracking-[0.18em] uppercase hidden sm:block transition-colors duration-300 ${
-                isTransparent ? "text-white" : "text-neutral-800"
-              }`}
-            >
-              Calgary Blooms
-            </span>
+          {/* Centered Brand Mark with Botanical Sage Emblem */}
+          <Link
+            href="/"
+            className="group lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            onClick={() => setMobileOpen(false)}
+          >
+            <BrandLogo size="sm" showSubtitle={true} />
           </Link>
 
-          {/* Right nav — cart icon */}
-          <div className="hidden md:flex items-center">
+          {/* Right Navigation + Bag */}
+          <div className="flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-7">
+              {NAV_LINKS.slice(2).map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`text-[11px] tracking-[0.18em] uppercase transition-colors ${
+                      active ? "text-pine font-medium" : "text-sage hover:text-pine"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
+
             <Link
               href="/cart"
-              className={`relative p-2 transition-colors duration-300 ${
-                isTransparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-neutral-500 hover:text-neutral-900"
-              }`}
-              aria-label="Shopping cart"
+              className="flex items-center gap-2 border border-hairline px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-pine hover:bg-mist transition-colors"
+              aria-label="Shopping bag"
             >
-              {/* Shopping bag icon */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                strokeWidth={1.2}
+                strokeWidth={1.35}
                 stroke="currentColor"
-                className="w-5 h-5"
+                className="w-4 h-4"
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                  d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"
                 />
               </svg>
-              {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-neutral-900 text-white text-[9px] w-[18px] h-[18px] rounded-full flex items-center justify-center font-medium">
-                  {totalItems}
-                </span>
-              )}
+              <span className="hidden sm:inline">Bag</span>
+              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 bg-pine text-chalk text-[10px] font-medium">
+                {totalItems}
+              </span>
             </Link>
-          </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`md:hidden p-2 ml-auto transition-colors duration-300 ${
-              isTransparent ? "text-white" : "text-neutral-600"
-            }`}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
-              </svg>
-            )}
-          </button>
+            {/* Mobile Toggle */}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden p-2 border border-hairline text-pine hover:bg-mist transition-colors"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? (
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.3}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-neutral-100 py-6 space-y-5">
+          <div className="lg:hidden border-t border-hairline py-6 space-y-4">
             {[
               { href: "/", label: "Home" },
-              { href: "/shop", label: "Shop" },
-              { href: "/about", label: "About" },
-              { href: "/cart", label: `Cart${totalItems > 0 ? ` (${totalItems})` : ""}` },
-            ].map((link) => (
+              ...NAV_LINKS,
+              { href: "/cart", label: `Bag & Checkout (${totalItems})` },
+            ].map((item) => (
               <Link
-                key={link.href}
-                href={link.href}
+                key={item.href}
+                href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-[12px] tracking-[0.15em] uppercase text-neutral-500 hover:text-neutral-900 transition-colors"
+                className="block text-[12px] tracking-[0.18em] uppercase text-pine hover:text-sage transition-colors py-1"
               >
-                {link.label}
+                {item.label}
               </Link>
             ))}
           </div>

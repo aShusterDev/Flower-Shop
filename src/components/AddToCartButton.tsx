@@ -17,13 +17,13 @@ export default function AddToCartButton({ product }: { product: Product }) {
   return (
     <button
       onClick={handleAdd}
-      className={`w-full py-4 text-[11px] tracking-[0.2em] uppercase transition-all duration-300 ${
+      className={`w-full py-4 text-[11px] tracking-[0.22em] uppercase transition-all duration-200 cursor-pointer ${
         added
-          ? "bg-neutral-700 text-white"
-          : "bg-neutral-900 text-white hover:bg-neutral-800"
+          ? "bg-sage text-chalk"
+          : "bg-pine text-chalk hover:bg-pine-hover"
       }`}
     >
-      {added ? "Added to Cart" : "Add to Cart"}
+      {added ? "Added to Bag ✓" : `Add to Bag — $${product.price}.00 CAD`}
     </button>
   );
 }

@@ -1,16 +1,24 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import ShopContent from "./ShopContent";
+import { BRAND } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: `Shop Arrangements | ${BRAND.name}`,
+  description: `Browse handcrafted floral arrangements, fresh bouquets, orchid designs, sympathy tributes, and wedding florals by ${BRAND.founder} in Calgary.`,
+};
 
 export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-28 pb-10 lg:pt-32 lg:pb-14">
-          <div className="mb-10">
-            <h1 className="text-2xl md:text-3xl font-light text-neutral-800 tracking-tight">
-              All Arrangements
-            </h1>
-          </div>
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-14">
+          <p className="text-[10px] tracking-[0.28em] uppercase text-sage mb-2">
+            Online Conservatory
+          </p>
+          <h1 className="font-display text-3xl text-pine font-normal">
+            All Arrangements
+          </h1>
         </div>
       }
     >

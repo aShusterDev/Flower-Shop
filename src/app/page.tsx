@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getFeaturedProducts, getBestsellers, categories } from "@/data/products";
 import ProductGrid from "@/components/ProductGrid";
 import { img } from "@/lib/basePath";
+import { BRAND } from "@/lib/brand";
 
 const categoryImages: Record<string, string> = {
   signature: img("/products/orchid-elegance.jpg"),
@@ -18,151 +19,216 @@ export default function Home() {
   const bestsellers = getBestsellers();
 
   return (
-    <>
-      {/* Hero — full bleed, photography-forward */}
-      <section className="relative h-screen min-h-[700px] max-h-[1000px] flex items-end">
-        <div className="absolute inset-0">
-          <Image
-            src={img("/products/peach-pink-posy.jpg")}
-            alt="Fresh floral arrangement by Calgary Blooms"
-            fill
-            priority
-            unoptimized
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-        </div>
+    <div className="bg-chalk">
+      {/* 01 / Architectural Bento Hero Grid */}
+      <section className="border-b border-hairline">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-hairline">
+            {/* Primary 8-Column Hero Feature */}
+            <div className="group zoom-frame lg:col-span-8 relative min-h-[500px] lg:min-h-[600px] flex flex-col justify-between p-7 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-hairline bg-pine">
+              <Image
+                src={img("/products/peach-pink-posy.jpg")}
+                alt={`Handcrafted seasonal arrangement by ${BRAND.name}`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="zoom-img object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#192820]/80 via-[#192820]/25 to-[#192820]/15 pointer-events-none" />
 
-        <div className="relative w-full max-w-[1400px] mx-auto px-6 lg:px-10 pb-16 lg:pb-20">
-          <p className="text-[10px] tracking-[0.4em] uppercase text-white/70 mb-4">
-            Handcrafted in Calgary
-          </p>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white leading-[1.1] tracking-tight max-w-2xl">
-            Fresh Flowers,
-            <br />
-            Crafted with Care
-          </h1>
-          <div className="mt-8 flex gap-4">
-            <Link
-              href="/shop"
-              className="px-8 py-3 bg-white text-neutral-900 text-[11px] tracking-[0.2em] uppercase hover:bg-neutral-100 transition-colors duration-200"
-            >
-              View Collection
-            </Link>
+              <div className="relative flex items-center justify-between gap-4">
+                <span className="text-[10px] tracking-[0.28em] uppercase text-white/80">
+                  01 / {BRAND.tagline}
+                </span>
+                <span className="text-[10px] tracking-[0.2em] uppercase px-3 py-1 border border-white/30 bg-[#192820]/40 text-white">
+                  Same-Day Delivery
+                </span>
+              </div>
+
+              <div className="relative max-w-xl pt-20">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.08] tracking-tight">
+                  Modern Botanical Arrangements, Crafted by Hand
+                </h1>
+                <p className="text-[13.5px] text-white/80 leading-relaxed mt-4 max-w-md">
+                  Seasonal florals composed individually by {BRAND.founder} for Calgary
+                  delivery and open-hours studio pickup.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link
+                    href="/shop"
+                    className="px-7 py-3 bg-chalk text-pine text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-mist transition-colors"
+                  >
+                    Shop All Florals
+                  </Link>
+                  <Link
+                    href="/shop?category=signature"
+                    className="px-7 py-3 border border-white/40 text-white text-[11px] tracking-[0.22em] uppercase hover:bg-white/10 transition-colors"
+                  >
+                    Signature Series
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 4-Column Stacked Feature Tiles */}
+            <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
+              <Link
+                href="/shop?category=signature"
+                className="group flex flex-col justify-between p-6 bg-mist/60 border-b sm:border-b-0 sm:border-r lg:border-r-0 lg:border-b border-hairline hover:bg-mist transition-colors"
+              >
+                <div className="zoom-frame relative aspect-[16/10] w-full bg-chalk">
+                  <Image
+                    src={img("/products/ivory-burgundy.jpg")}
+                    alt="Signature Arrangements"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="zoom-img object-cover"
+                  />
+                </div>
+                <div className="mt-4 flex items-end justify-between gap-2">
+                  <div>
+                    <p className="text-[9.5px] tracking-[0.22em] uppercase text-sage">
+                      02 / Curated Vessels
+                    </p>
+                    <h2 className="font-display text-[17px] text-pine mt-0.5">
+                      Signature Arrangements
+                    </h2>
+                  </div>
+                  <span className="text-pine text-sm transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/shop?category=bouquets"
+                className="group flex flex-col justify-between p-6 bg-chalk hover:bg-mist/40 transition-colors"
+              >
+                <div className="zoom-frame relative aspect-[16/10] w-full bg-mist">
+                  <Image
+                    src={img("/products/wildflower-garden.jpg")}
+                    alt="Fresh Seasonal Bouquets"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="zoom-img object-cover"
+                  />
+                </div>
+                <div className="mt-4 flex items-end justify-between gap-2">
+                  <div>
+                    <p className="text-[9.5px] tracking-[0.22em] uppercase text-sage">
+                      03 / Hand-Tied Stems
+                    </p>
+                    <h2 className="font-display text-[17px] text-pine mt-0.5">
+                      Fresh Seasonal Bouquets
+                    </h2>
+                  </div>
+                  <span className="text-pine text-sm transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Collection highlight — two large images side by side */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Link href="/shop?category=signature" className="group relative aspect-[3/4] overflow-hidden">
-              <Image
-                src={img("/products/ivory-burgundy.jpg")}
-                alt="Signature Arrangements"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <p className="text-[10px] tracking-[0.3em] uppercase text-white/70 mb-2">Collection</p>
-                <h2 className="text-xl md:text-2xl font-light text-white tracking-wide">
-                  Signature Arrangements
-                </h2>
-                <span className="inline-block mt-4 text-[11px] tracking-[0.15em] uppercase text-white/80 border-b border-white/40 pb-0.5">
-                  View Items
-                </span>
+      {/* Clean Studio Highlights Bar */}
+      <section className="border-b border-hairline bg-mist/40">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-x border-hairline bg-chalk text-center sm:text-left">
+            {[
+              { label: "Same-Day Delivery", sub: "Order before 2:00 PM" },
+              { label: "Studio Pickup", sub: "Free during open hours" },
+              {
+                label: `Free Delivery $${BRAND.commerce.freeDeliveryThreshold}+`,
+                sub: `$${BRAND.commerce.deliveryFee} flat local rate under`,
+              },
+              { label: `Handcrafted by ${BRAND.founder}`, sub: "Complimentary card note" },
+            ].map((item, idx) => (
+              <div
+                key={item.label}
+                className={`px-5 py-4 ${
+                  idx < 3 ? "border-b lg:border-b-0 lg:border-r border-hairline" : ""
+                } ${idx % 2 === 0 ? "border-r lg:border-r border-hairline" : ""}`}
+              >
+                <p className="text-[11px] tracking-[0.14em] uppercase text-pine font-medium">
+                  {item.label}
+                </p>
+                <p className="text-[11.5px] text-sage mt-0.5">{item.sub}</p>
               </div>
-            </Link>
-
-            <Link href="/shop?category=bouquets" className="group relative aspect-[3/4] overflow-hidden">
-              <Image
-                src={img("/products/wildflower-garden.jpg")}
-                alt="Fresh Bouquets"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <p className="text-[10px] tracking-[0.3em] uppercase text-white/70 mb-2">Collection</p>
-                <h2 className="text-xl md:text-2xl font-light text-white tracking-wide">
-                  Fresh Bouquets
-                </h2>
-                <span className="inline-block mt-4 text-[11px] tracking-[0.15em] uppercase text-white/80 border-b border-white/40 pb-0.5">
-                  View Items
-                </span>
-              </div>
-            </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Featured products */}
-      <section className="pb-20 lg:pb-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="flex items-end justify-between mb-12">
+      {/* Featured Arrivals */}
+      <section className="cv-auto py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="flex items-end justify-between gap-4 pb-5 mb-7 border-b border-hairline">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">
+              <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-1.5">
                 Curated Selection
               </p>
-              <h2 className="text-2xl md:text-3xl font-light text-neutral-800 tracking-tight">
-                New Arrivals
+              <h2 className="font-display text-2xl md:text-3xl font-normal text-pine">
+                Featured Arrangements
               </h2>
             </div>
             <Link
               href="/shop"
-              className="text-[11px] tracking-[0.15em] uppercase text-neutral-400 hover:text-neutral-800 transition-colors duration-200 border-b border-neutral-200 pb-0.5 hidden md:block"
+              className="text-[11px] tracking-[0.18em] uppercase text-pine border border-hairline px-4 py-2 hover:bg-mist transition-colors shrink-0"
             >
-              View All
+              View All →
             </Link>
           </div>
 
           <ProductGrid products={featured} />
-
-          <div className="text-center mt-12 md:hidden">
-            <Link
-              href="/shop"
-              className="inline-block text-[11px] tracking-[0.15em] uppercase text-neutral-400 hover:text-neutral-800 border-b border-neutral-200 pb-0.5"
-            >
-              View All Arrangements
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Categories grid */}
-      <section className="py-20 lg:py-28 bg-neutral-50">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-light text-neutral-800 tracking-tight">
-              Shop by Occasion
-            </h2>
+      {/* Shop by Occasion — 6-Cell Architectural Grid */}
+      <section className="cv-auto py-16 lg:py-20 bg-mist/60 border-y border-hairline">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="flex items-end justify-between gap-4 pb-5 mb-7 border-b border-hairline">
+            <div>
+              <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-1.5">
+                Collections
+              </p>
+              <h2 className="font-display text-2xl md:text-3xl font-normal text-pine">
+                Shop by Occasion
+              </h2>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline bg-chalk">
             {categories
               .filter((c) => c.slug !== "all")
-              .map((category) => (
+              .map((category, idx) => (
                 <Link
                   key={category.slug}
                   href={`/shop?category=${category.slug}`}
-                  className="group relative aspect-[4/5] overflow-hidden"
+                  className="group p-4 sm:p-5 border-r border-b border-hairline hover:bg-mist/40 transition-colors"
                 >
-                  <Image
-                    src={categoryImages[category.slug] || img("/products/ruby-romance.jpg")}
-                    alt={category.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors duration-500" />
-                  <div className="absolute inset-0 flex items-end p-5 md:p-7">
-                    <h3 className="text-white text-[12px] md:text-[13px] tracking-[0.15em] uppercase font-light">
-                      {category.name}
-                    </h3>
+                  <div className="zoom-frame relative aspect-[4/3] bg-mist">
+                    <Image
+                      src={categoryImages[category.slug] || img("/products/ruby-romance.jpg")}
+                      alt={category.name}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="zoom-img object-cover"
+                    />
+                  </div>
+                  <div className="mt-3.5 flex items-center justify-between">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="text-[10px] font-mono text-sage">0{idx + 1}</span>
+                      <h3 className="text-[12.5px] tracking-[0.14em] uppercase text-pine font-medium">
+                        {category.name}
+                      </h3>
+                    </div>
+                    <span className="text-sage group-hover:text-pine transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -170,23 +236,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Bestsellers */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="flex items-end justify-between mb-12">
+      {/* Studio Bestsellers */}
+      <section className="cv-auto py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="flex items-end justify-between gap-4 pb-5 mb-7 border-b border-hairline">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">
-                Most Loved
+              <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-1.5">
+                Most Requested
               </p>
-              <h2 className="text-2xl md:text-3xl font-light text-neutral-800 tracking-tight">
-                Bestsellers
+              <h2 className="font-display text-2xl md:text-3xl font-normal text-pine">
+                Studio Bestsellers
               </h2>
             </div>
             <Link
               href="/shop"
-              className="text-[11px] tracking-[0.15em] uppercase text-neutral-400 hover:text-neutral-800 transition-colors duration-200 border-b border-neutral-200 pb-0.5 hidden md:block"
+              className="text-[11px] tracking-[0.18em] uppercase text-pine border border-hairline px-4 py-2 hover:bg-mist transition-colors shrink-0"
             >
-              View All
+              Explore All →
             </Link>
           </div>
 
@@ -194,34 +260,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Full-width image banner */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src={img("/products/wildflower-garden.jpg")}
-            alt="Custom floral arrangements"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/40" />
-        </div>
-        <div className="relative text-center max-w-xl mx-auto px-6">
-          <p className="text-[10px] tracking-[0.4em] uppercase text-white/60 mb-5">
-            Bespoke Florals
-          </p>
-          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight leading-snug">
-            Custom Arrangements
-            <br />
-            for Every Occasion
-          </h2>
-          <Link
-            href="/about"
-            className="inline-block mt-8 px-8 py-3 bg-white text-neutral-900 text-[11px] tracking-[0.2em] uppercase hover:bg-neutral-100 transition-colors duration-200"
-          >
-            Get in Touch
-          </Link>
+      {/* Bespoke & Botanical Sage Split */}
+      <section className="cv-auto border-t border-hairline bg-sage text-chalk">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-white/20">
+            <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/20">
+              <p className="text-[10px] tracking-[0.3em] uppercase text-mist-deep mb-3">
+                Bespoke Floral Design
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-normal text-white leading-[1.15]">
+                Custom Arrangements for Weddings &amp; Milestones
+              </h2>
+              <p className="text-[13.5px] text-white/85 leading-[1.85] mt-4 max-w-md">
+                Have a colour palette or favourite flower in mind? Work directly with{" "}
+                {BRAND.founder} to compose something tailored to your occasion.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="/about"
+                  className="px-7 py-3 bg-chalk text-pine text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-mist transition-colors"
+                >
+                  Meet {BRAND.founder}
+                </Link>
+                <Link
+                  href="/shop?category=wedding"
+                  className="px-7 py-3 border border-white/40 text-white text-[11px] tracking-[0.22em] uppercase hover:bg-white/10 transition-colors"
+                >
+                  Wedding Florals
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-6 p-6 sm:p-9 bg-pine/15">
+              <div className="zoom-frame relative aspect-[4/3] w-full border border-white/20">
+                <Image
+                  src={img("/products/orchid-twins.jpg")}
+                  alt="Bespoke orchid floral design"
+                  fill
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="zoom-img object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

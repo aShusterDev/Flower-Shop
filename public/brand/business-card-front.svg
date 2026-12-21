@@ -1,0 +1,20 @@
+<svg width="1050" height="600" viewBox="0 0 1050 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Standard 3.5" x 2" @ 300 DPI — Front (Botanical Sage Matte Stock) -->
+  <rect width="1050" height="600" fill="#5E6E64"/>
+  <!-- Subtle Blind-Deboss Border -->
+  <rect x="42" y="42" width="966" height="516" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Centered Conservatory Arch Mark -->
+  <g transform="translate(455, 112)">
+    <path d="M16 198V80A54 54 0 0 1 124 80V198H16Z" stroke="#FFFFFF" stroke-width="3.6"/>
+    <path d="M70 198V74" stroke="#FFFFFF" stroke-width="3.2"/>
+    <circle cx="70" cy="60" r="11" stroke="#FFFFFF" stroke-width="3.2"/>
+    <path d="M70 116C51 116 39 105 34 91C49 91 62 100 70 116Z" stroke="#E5ECE6" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M70 116C89 116 101 105 106 91C91 91 78 100 70 116Z" stroke="#E5ECE6" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M70 154C54 154 44 145 38 134" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M70 154C86 154 96 145 102 134" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="525" y="394" text-anchor="middle" fill="#FFFFFF" font-family="Futura, Avenir Next, Helvetica Neue, sans-serif" font-size="40" font-weight="500" letter-spacing="11">NORD &amp; PETAL</text>
+  <line x1="435" y1="424" x2="615" y2="424" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="525" y="460" text-anchor="middle" fill="#E5ECE6" font-family="Avenir Next, Helvetica Neue, sans-serif" font-size="16" font-weight="400" letter-spacing="7">BOTANICAL STUDIO · CALGARY</text>
+</svg>
