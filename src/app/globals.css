@@ -21,6 +21,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 .font-display {
@@ -59,6 +60,28 @@ html {
   contain-intrinsic-size: auto 640px;
 }
 
+/* Hide scrollbars on horizontal mobile filter bars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle modal entrance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .zoom-img {
     transition: none;
@@ -66,5 +89,8 @@ html {
   .zoom-frame:hover .zoom-img,
   .group:hover .zoom-img {
     transform: none;
+  }
+  .animate-fade-in {
+    animation: none;
   }
 }

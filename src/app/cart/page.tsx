@@ -410,6 +410,7 @@ export default function CartCheckoutPage() {
                     <input
                       type="text"
                       required
+                      autoComplete="name"
                       value={recipientName}
                       onChange={(e) => setRecipientName(e.target.value)}
                       placeholder="Recipient name"
@@ -422,6 +423,7 @@ export default function CartCheckoutPage() {
                     </label>
                     <input
                       type="tel"
+                      autoComplete="tel"
                       value={recipientPhone}
                       onChange={(e) => setRecipientPhone(e.target.value)}
                       placeholder="(403) 555-0100"
@@ -437,6 +439,7 @@ export default function CartCheckoutPage() {
                   <input
                     type="text"
                     required
+                    autoComplete="street-address"
                     value={addressLine1}
                     onChange={(e) => setAddressLine1(e.target.value)}
                     placeholder="Street address in Calgary, AB"
@@ -451,6 +454,7 @@ export default function CartCheckoutPage() {
                     </label>
                     <input
                       type="text"
+                      autoComplete="address-line2"
                       value={unitOrBuzz}
                       onChange={(e) => setUnitOrBuzz(e.target.value)}
                       placeholder="Optional"
@@ -463,6 +467,7 @@ export default function CartCheckoutPage() {
                     </label>
                     <input
                       type="text"
+                      autoComplete="postal-code"
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
                       placeholder="T3M 0X1"
@@ -536,6 +541,7 @@ export default function CartCheckoutPage() {
                 <input
                   type="text"
                   required
+                  autoComplete="name"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Full name"
@@ -549,6 +555,7 @@ export default function CartCheckoutPage() {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -561,6 +568,7 @@ export default function CartCheckoutPage() {
                 </label>
                 <input
                   type="tel"
+                  autoComplete="tel"
                   value={senderPhone}
                   onChange={(e) => setSenderPhone(e.target.value)}
                   placeholder="(403) 555-0199"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   categories,
@@ -32,29 +32,34 @@ export default function ShopContent() {
     router.replace(qs ? `/shop?${qs}` : "/shop", { scroll: false });
   };
 
-  let filtered = getProductsByCategory(activeCategory);
+  const filtered = useMemo(() => {
+    let list = getProductsByCategory(activeCategory);
 
-  if (activeOccasion !== "all") {
-    filtered = filtered.filter((p) => p.occasions.includes(activeOccasion));
-  }
+    if (activeOccasion !== "all") {
+      list = list.filter((p) => p.occasions.includes(activeOccasion));
+    }
 
-  if (searchQuery.trim()) {
     const q = searchQuery.trim().toLowerCase();
-    filtered = filtered.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.stems.some((s) => s.toLowerCase().includes(q))
-    );
-  }
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.stems.some((s) => s.toLowerCase().includes(q))
+      );
+    }
 
-  if (sortBy === "price-low") {
-    filtered = [...filtered].sort((a, b) => a.price - b.price);
-  } else if (sortBy === "price-high") {
-    filtered = [...filtered].sort((a, b) => b.price - a.price);
-  } else if (sortBy === "name") {
-    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
-  }
+    if (sortBy === "price-low") {
+      return [...list].sort((a, b) => a.price - b.price);
+    }
+    if (sortBy === "price-high") {
+      return [...list].sort((a, b) => b.price - a.price);
+    }
+    if (sortBy === "name") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [activeCategory, activeOccasion, searchQuery, sortBy]);
 
   const isFiltering =
     activeCategory !== "all" ||
@@ -70,14 +75,14 @@ export default function ShopContent() {
     occasions.find((o) => o.slug === activeOccasion)?.name || "";
 
   return (
-    <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-10 lg:py-14">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-10 py-8 lg:py-14">
       {/* Clean Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-hairline">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-hairline">
         <div>
-          <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-1.5">
+          <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-1">
             Online Conservatory
           </p>
-          <h1 className="font-display text-3xl md:text-4xl font-normal text-pine tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-normal text-pine tracking-tight">
             {activeCategory === "all" && activeOccasion === "all"
               ? "All Arrangements"
               : activeOccasion !== "all" && activeCategory === "all"
@@ -92,11 +97,10 @@ export default function ShopContent() {
         </p>
       </div>
 
-      {/* Collection + Quick Occasion Filter + Search & Sort */}
-      <div className="py-5 space-y-4 border-b border-hairline mb-7">
-        {/* Collections Row */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[9.5px] tracking-[0.22em] uppercase text-sage mr-2">
+      {/* Collection + Quick Occasion Filter (Horizontal Swipe on Mobile, Wrap on Desktop) */}
+      <div className="py-4 sm:py-5 space-y-3 border-b border-hairline mb-6">
+        <div className="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5">
+          <span className="text-[9.5px] tracking-[0.22em] uppercase text-sage mr-1.5 shrink-0">
             Collection
           </span>
           {categories.map((cat) => {
@@ -104,8 +108,9 @@ export default function ShopContent() {
             return (
               <button
                 key={cat.slug}
+                type="button"
                 onClick={() => updateParams(cat.slug, activeOccasion)}
-                className={`px-3.5 py-1.5 text-[10.5px] tracking-[0.15em] uppercase border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-[10px] sm:text-[10.5px] tracking-[0.14em] uppercase border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? "bg-pine text-chalk border-pine"
                     : "bg-chalk text-sage border-hairline hover:text-pine hover:bg-mist"
@@ -117,9 +122,8 @@ export default function ShopContent() {
           })}
         </div>
 
-        {/* Quick Occasion Filter Row */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[9.5px] tracking-[0.22em] uppercase text-sage mr-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5">
+          <span className="text-[9.5px] tracking-[0.22em] uppercase text-sage mr-1.5 shrink-0">
             Occasion
           </span>
           {occasions.map((occ) => {
@@ -127,8 +131,9 @@ export default function ShopContent() {
             return (
               <button
                 key={occ.slug}
+                type="button"
                 onClick={() => updateParams(activeCategory, occ.slug)}
-                className={`px-3 py-1 text-[10.5px] tracking-[0.12em] uppercase border transition-colors cursor-pointer ${
+                className={`px-3 py-1 text-[10px] sm:text-[10.5px] tracking-[0.12em] uppercase border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? "bg-sage text-chalk border-sage"
                     : "bg-mist/50 text-sage border-hairline hover:text-pine hover:bg-mist"
@@ -144,14 +149,16 @@ export default function ShopContent() {
         <div className="flex flex-col sm:flex-row gap-2.5 sm:items-center sm:justify-between pt-1">
           <div className="relative flex-1 max-w-sm">
             <input
-              type="text"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search flowers (orchid, peony, dahlia, rose)..."
+              aria-label="Search arrangements by flower or name"
               className="w-full border border-hairline bg-chalk px-3.5 py-2 text-[12px] text-pine placeholder:text-sage/60 focus:outline-none focus:border-pine"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-sage hover:text-pine cursor-pointer"
               >
@@ -160,21 +167,23 @@ export default function ShopContent() {
             )}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-between sm:justify-end gap-3">
             {isFiltering && (
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery("");
                   updateParams("all", "all");
                 }}
                 className="text-[10.5px] tracking-[0.16em] uppercase text-sage hover:text-pine underline underline-offset-4 cursor-pointer"
               >
-                Reset Filters
+                Reset
               </button>
             )}
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort arrangements"
               className="text-[11px] tracking-[0.14em] uppercase text-pine border border-hairline px-3.5 py-2 bg-chalk focus:outline-none focus:border-pine cursor-pointer"
             >
               <option value="default">Sort: Studio Curated</option>
@@ -193,6 +202,7 @@ export default function ShopContent() {
             No arrangements matched your current filter combination.
           </p>
           <button
+            type="button"
             onClick={() => {
               setSearchQuery("");
               updateParams("all", "all");
@@ -209,6 +219,7 @@ export default function ShopContent() {
           {remainingCount > 0 && (
             <div className="mt-10 text-center">
               <button
+                type="button"
                 onClick={() => setShowAll(true)}
                 className="px-8 py-3.5 border border-hairline bg-chalk text-pine text-[11px] tracking-[0.2em] uppercase hover:bg-pine hover:text-chalk hover:border-pine transition-colors cursor-pointer"
               >

@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import {
   products,
@@ -8,6 +7,7 @@ import {
   getProductsByCategory,
 } from "@/data/products";
 import ProductPurchasePanel from "@/components/ProductPurchasePanel";
+import ProductImageViewer from "@/components/ProductImageViewer";
 import ProductGrid from "@/components/ProductGrid";
 import { BRAND, DELIVERY_ZONES } from "@/lib/brand";
 
@@ -78,18 +78,15 @@ export default async function ProductPage({
 
       {/* Architectural 2-Column Product Frame */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-chalk">
-        {/* Product Image Plinth with Smooth Hover Zoom */}
-        <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 bg-mist/50 border-b lg:border-b-0 lg:border-r border-hairline">
-          <div className="zoom-frame relative aspect-square w-full bg-chalk">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="zoom-img object-cover"
-            />
-          </div>
+        {/* Product Image Plinth — Click to open full-screen gallery viewer */}
+        <div className="lg:col-span-6 p-4 sm:p-8 lg:p-10 bg-mist/50 border-b lg:border-b-0 lg:border-r border-hairline">
+          <ProductImageViewer
+            src={product.image}
+            alt={product.name}
+            title={product.name}
+            vessel={product.vessel}
+            price={product.price}
+          />
         </div>
 
         {/* Product Details, Size Selector & Botanical Breakdown */}

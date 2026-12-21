@@ -63,7 +63,7 @@ export default function Navbar() {
           </Link>
 
           {/* Right Navigation + Bag */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 sm:gap-6 shrink-0">
             <div className="hidden lg:flex items-center gap-7">
               {NAV_LINKS.slice(2).map((link) => {
                 const active = pathname === link.href;
@@ -83,7 +83,7 @@ export default function Navbar() {
 
             <Link
               href="/cart"
-              className="flex items-center gap-2 border border-hairline px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-pine hover:bg-mist transition-colors"
+              className="flex items-center gap-1.5 sm:gap-2 border border-hairline px-2.5 sm:px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-pine hover:bg-mist transition-colors"
               aria-label="Shopping bag"
             >
               <svg
