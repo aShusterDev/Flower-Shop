@@ -138,10 +138,10 @@ export default function Home() {
           <div className="grid grid-cols-2 lg:grid-cols-4 border-x border-hairline bg-chalk text-center sm:text-left">
             {[
               { label: "Same-Day Delivery", sub: "Order before 2:00 PM" },
-              { label: "Studio Pickup", sub: "Free during open hours" },
+              { label: "Mahogany Pickup", sub: "Free during open hours" },
               {
-                label: `Free Delivery $${BRAND.commerce.freeDeliveryThreshold}+`,
-                sub: `$${BRAND.commerce.deliveryFee} flat local rate under`,
+                label: `Calgary Delivery from $${BRAND.commerce.startingDeliveryFee}`,
+                sub: "Mahogany SE $10 · South $15 · North $22",
               },
               { label: `Handcrafted by ${BRAND.founder}`, sub: "Complimentary card note" },
             ].map((item, idx) => (

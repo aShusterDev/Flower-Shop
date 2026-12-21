@@ -1,4 +1,4 @@
-import { BRAND } from "./brand";
+import { BRAND, DeliveryZoneId, getDeliveryZone, SizeTierId } from "./brand";
 import { FulfillmentMode } from "./schedule";
 
 export type CheckoutTotals = {
@@ -8,11 +8,14 @@ export type CheckoutTotals = {
   total: number;
   qualifiesForFreeDelivery: boolean;
   amountToFreeDelivery: number;
+  freeThreshold: number;
 };
 
 export type SquareCheckoutPayload = {
   fulfillment: {
     mode: FulfillmentMode;
+    deliveryZone?: DeliveryZoneId;
+    deliveryZoneLabel?: string;
     date: string;
     timeWindow: string;
     recipientName: string;
@@ -36,6 +39,7 @@ export type SquareCheckoutPayload = {
     productId: number;
     slug: string;
     name: string;
+    size: SizeTierId;
     unitPriceCad: number;
     quantity: number;
   }[];
@@ -59,21 +63,23 @@ export const SQUARE_CONFIG = {
 
 export function calculateCheckoutTotals(
   subtotal: number,
-  mode: FulfillmentMode
+  mode: FulfillmentMode,
+  zoneId: DeliveryZoneId = "mahogany"
 ): CheckoutTotals {
+  const zone = getDeliveryZone(zoneId);
   const qualifiesForFreeDelivery =
-    mode === "pickup" || subtotal >= BRAND.commerce.freeDeliveryThreshold;
+    mode === "pickup" || subtotal >= zone.freeThreshold;
   const deliveryFee =
     mode === "pickup" || subtotal === 0 || qualifiesForFreeDelivery
       ? 0
-      : BRAND.commerce.deliveryFee;
+      : zone.fee;
   const taxable = subtotal + deliveryFee;
-  const gst = Math.round(taxable * BRAND.commerce.gstRate * 100) / 100;
+  const gst =
+    BRAND.commerce.gstRate > 0
+      ? Math.round(taxable * BRAND.commerce.gstRate * 100) / 100
+      : 0;
   const total = Math.round((taxable + gst) * 100) / 100;
-  const amountToFreeDelivery = Math.max(
-    0,
-    BRAND.commerce.freeDeliveryThreshold - subtotal
-  );
+  const amountToFreeDelivery = Math.max(0, zone.freeThreshold - subtotal);
 
   return {
     subtotal,
@@ -82,5 +88,6 @@ export function calculateCheckoutTotals(
     total,
     qualifiesForFreeDelivery,
     amountToFreeDelivery,
+    freeThreshold: zone.freeThreshold,
   };
 }

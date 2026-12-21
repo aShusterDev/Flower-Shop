@@ -90,12 +90,12 @@ export default function AboutPage() {
               {
                 num: "01",
                 title: "Calgary Local Delivery",
-                body: `Order before 2:00 PM for same-day delivery across Calgary within studio open hours (${BRAND.hours.weekdayLabel}; ${BRAND.hours.sundayLabel}). Flat $${BRAND.commerce.deliveryFee} delivery, or complimentary on orders over $${BRAND.commerce.freeDeliveryThreshold}.`,
+                body: `Dispatched from Mahogany SE within open studio hours (${BRAND.hours.weekdayLabel}; ${BRAND.hours.sundayLabel}). Mahogany & Deep SE $10 (free $100+), South & Central $15 (free $125+), North NW/NE $22 (free $150+).`,
               },
               {
                 num: "02",
-                title: "Scheduled Studio Pickup",
-                body: `Prefer to pick up in person? Select Studio Pickup at checkout and choose any convenient 2-hour window during our open hours. Always complimentary, wrapped and water-packed for travel.`,
+                title: "Scheduled Mahogany Pickup",
+                body: `Prefer to pick up in person? Select Mahogany Pickup at checkout and choose any convenient 2-hour window during our open hours. Always complimentary, wrapped and water-packed for travel.`,
               },
               {
                 num: "03",

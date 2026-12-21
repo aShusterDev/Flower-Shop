@@ -1,5 +1,15 @@
 import { img } from "@/lib/basePath";
 
+export type OccasionSlug =
+  | "birthday"
+  | "anniversary"
+  | "romance"
+  | "thank-you"
+  | "sympathy"
+  | "new-home"
+  | "wedding"
+  | "holiday";
+
 export type Product = {
   id: number;
   slug: string;
@@ -11,6 +21,8 @@ export type Product = {
   vessel: string;
   image: string;
   category: string;
+  occasions: OccasionSlug[];
+  fixedSize?: boolean;
   featured?: boolean;
   bestseller?: boolean;
 };
@@ -23,6 +35,19 @@ export const categories = [
   { name: "Sympathy & Condolences", slug: "sympathy" },
   { name: "Seasonal", slug: "seasonal" },
   { name: "Wedding & Events", slug: "wedding" },
+];
+
+// Easily add/hide seasonal occasions (e.g. Valentine's Day, Mother's Day) right here
+export const occasions: { name: string; slug: "all" | OccasionSlug }[] = [
+  { name: "All Occasions", slug: "all" },
+  { name: "Birthday", slug: "birthday" },
+  { name: "Anniversary", slug: "anniversary" },
+  { name: "Romance", slug: "romance" },
+  { name: "Thank You", slug: "thank-you" },
+  { name: "New Home", slug: "new-home" },
+  { name: "Sympathy", slug: "sympathy" },
+  { name: "Wedding", slug: "wedding" },
+  { name: "Holiday & Seasonal", slug: "holiday" },
 ];
 
 export const products: Product[] = [
@@ -45,6 +70,7 @@ export const products: Product[] = [
     vessel: "Glossy dark espresso square cube wrapped with red-and-white glitter heart ribbon",
     image: img("/products/ruby-romance.jpg"),
     category: "signature",
+    occasions: ["romance", "anniversary", "birthday"],
     featured: true,
   },
   {
@@ -66,6 +92,7 @@ export const products: Product[] = [
     vessel: "Matte peach-coral ceramic cube pot with organic relief texture",
     image: img("/products/coral-sunset.jpg"),
     category: "signature",
+    occasions: ["birthday", "anniversary", "thank-you"],
     featured: true,
   },
   {
@@ -88,6 +115,7 @@ export const products: Product[] = [
     vessel: "Satin white fluted/pleated round ceramic bowl",
     image: img("/products/pure-grace.jpg"),
     category: "sympathy",
+    occasions: ["sympathy", "new-home", "thank-you"],
     featured: true,
   },
   {
@@ -110,6 +138,7 @@ export const products: Product[] = [
     vessel: "Metallic bronze-copper ribbed ceramic pumpkin container",
     image: img("/products/autumn-glow.jpg"),
     category: "seasonal",
+    occasions: ["holiday", "new-home", "thank-you"],
   },
   {
     id: 5,
@@ -131,6 +160,7 @@ export const products: Product[] = [
     vessel: "Natural woven wicker basket with braided arched handle",
     image: img("/products/spring-basket.jpg"),
     category: "seasonal",
+    occasions: ["birthday", "thank-you", "holiday"],
   },
   {
     id: 6,
@@ -151,6 +181,7 @@ export const products: Product[] = [
     vessel: "Sleek low rectangular matte silver/pewter dish",
     image: img("/products/white-gerbera-garden.jpg"),
     category: "sympathy",
+    occasions: ["sympathy", "new-home"],
   },
   {
     id: 7,
@@ -171,6 +202,7 @@ export const products: Product[] = [
     vessel: "Matching pair of two round matte black ceremony bowls (2 arrangements included)",
     image: img("/products/rose-ceremony-duo.jpg"),
     category: "wedding",
+    occasions: ["wedding", "anniversary", "romance"],
     bestseller: true,
   },
   {
@@ -193,6 +225,7 @@ export const products: Product[] = [
     vessel: "Hand-tied boutique bouquet (hydration-wrapped, no vase included)",
     image: img("/products/peach-pink-posy.jpg"),
     category: "bouquets",
+    occasions: ["birthday", "romance", "thank-you"],
     bestseller: true,
   },
   {
@@ -214,6 +247,7 @@ export const products: Product[] = [
     vessel: "Low sleek rectangular silver-white ceramic trough (optional celebration pick available on request)",
     image: img("/products/white-serenity.jpg"),
     category: "signature",
+    occasions: ["birthday", "new-home", "anniversary", "sympathy"],
   },
   {
     id: 10,
@@ -235,6 +269,7 @@ export const products: Product[] = [
     vessel: "Glossy white ceramic cylinder pot with metallic gold geometric rim",
     image: img("/products/ivory-burgundy.jpg"),
     category: "signature",
+    occasions: ["anniversary", "new-home", "thank-you", "birthday"],
     featured: true,
   },
   {
@@ -258,6 +293,7 @@ export const products: Product[] = [
     vessel: "Matching pair of two thick clear glass cubes with crisp white interiors (2 arrangements included)",
     image: img("/products/pretty-in-pink.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you", "new-home"],
   },
   {
     id: 12,
@@ -279,6 +315,7 @@ export const products: Product[] = [
     vessel: "Matte harvest-orange ribbed ceramic pumpkin container",
     image: img("/products/harvest-pumpkin.jpg"),
     category: "seasonal",
+    occasions: ["holiday", "thank-you", "new-home"],
   },
   {
     id: 13,
@@ -299,6 +336,7 @@ export const products: Product[] = [
     vessel: "Sleek low matte black container",
     image: img("/products/peaceful-bloom.jpg"),
     category: "sympathy",
+    occasions: ["sympathy", "new-home"],
   },
   {
     id: 14,
@@ -316,6 +354,7 @@ export const products: Product[] = [
     vessel: "Hand-tied bridal stem wrap in ivory satin ribbon with pearl corset pins & crystal rose pins",
     image: img("/products/classic-bridal.jpg"),
     category: "wedding",
+    occasions: ["wedding", "romance"],
     bestseller: true,
   },
   {
@@ -338,6 +377,7 @@ export const products: Product[] = [
     vessel: "Clear glass bowl vase on a fluted metallic silver pedestal foot",
     image: img("/products/grand-garden-vase.jpg"),
     category: "signature",
+    occasions: ["anniversary", "new-home", "birthday"],
   },
   {
     id: 16,
@@ -358,6 +398,7 @@ export const products: Product[] = [
     vessel: "Small round matte warm-gold ceramic cylinder pot",
     image: img("/products/ranunculus-blush.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you", "romance"],
   },
   {
     id: 17,
@@ -379,6 +420,7 @@ export const products: Product[] = [
     vessel: "Matte metallic copper ceramic pumpkin with autumn maple leaves, natural pinecone & miniature harvest apple/pumpkin accents",
     image: img("/products/thanksgiving-centerpiece.jpg"),
     category: "seasonal",
+    occasions: ["holiday", "thank-you", "new-home"],
   },
   {
     id: 18,
@@ -398,6 +440,7 @@ export const products: Product[] = [
     vessel: "Hand-tied bouquet wrapped in vintage cream botanical-print boutique paper",
     image: img("/products/blush-rose-bouquet.jpg"),
     category: "bouquets",
+    occasions: ["romance", "anniversary", "birthday"],
     featured: true,
   },
   {
@@ -420,6 +463,7 @@ export const products: Product[] = [
     vessel: "Elongated holiday centerpiece with keepsake red ceramic cottage luminary, red ornaments, red cardinal bird, snowflake & mini gift box trims",
     image: img("/products/christmas-cottage.jpg"),
     category: "seasonal",
+    occasions: ["holiday", "new-home"],
   },
   {
     id: 20,
@@ -441,6 +485,7 @@ export const products: Product[] = [
     vessel: "Sculptural matte white textured ceramic lady face vase with glossy crimson-red lips",
     image: img("/products/lady-face-vase.jpg"),
     category: "signature",
+    occasions: ["birthday", "new-home", "anniversary"],
     bestseller: true,
   },
   {
@@ -462,6 +507,7 @@ export const products: Product[] = [
     vessel: "Square clear glass cube vase with sleek black interior",
     image: img("/products/citrus-burst.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you"],
   },
   {
     id: 22,
@@ -482,6 +528,7 @@ export const products: Product[] = [
     vessel: "Round blush-pink ceramic pot with painterly vintage rose motif",
     image: img("/products/spring-anemone.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you", "romance"],
   },
   {
     id: 23,
@@ -500,6 +547,7 @@ export const products: Product[] = [
     vessel: "Matte blush-pink luxury hat box with braided cord, pearl-beaded pink tassel & two gold filigree 3D butterflies",
     image: img("/products/butterfly-rose-box.jpg"),
     category: "everyday",
+    occasions: ["birthday", "romance", "anniversary"],
     bestseller: true,
   },
   {
@@ -523,6 +571,7 @@ export const products: Product[] = [
     vessel: "Glossy white ceramic pot with metallic gold geometric rim band",
     image: img("/products/green-orchid-luxe.jpg"),
     category: "signature",
+    occasions: ["anniversary", "new-home", "thank-you"],
   },
   {
     id: 25,
@@ -544,6 +593,7 @@ export const products: Product[] = [
     vessel: "Natural pale woven wood-splint basket",
     image: img("/products/white-serenity-basket.jpg"),
     category: "sympathy",
+    occasions: ["sympathy"],
   },
   {
     id: 26,
@@ -566,6 +616,7 @@ export const products: Product[] = [
     vessel: "Deep ruby-red hobnail (studded) textured glass vase",
     image: img("/products/exotic-orchid-vase.jpg"),
     category: "signature",
+    occasions: ["anniversary", "romance", "birthday"],
   },
   {
     id: 27,
@@ -583,6 +634,7 @@ export const products: Product[] = [
     vessel: "Hand-tied presentation dome accented with clear crystal bouquet pins",
     image: img("/products/angels-breath.jpg"),
     category: "wedding",
+    occasions: ["wedding", "sympathy"],
   },
   {
     id: 28,
@@ -602,6 +654,8 @@ export const products: Product[] = [
     vessel: "Matching 2-piece formal set with sheer royal-blue organza ribbon, pearl/crystal sprays & pearl boutonniere pin",
     image: img("/products/corsage-boutonniere.jpg"),
     category: "wedding",
+    occasions: ["wedding"],
+    fixedSize: true,
   },
   {
     id: 29,
@@ -624,6 +678,7 @@ export const products: Product[] = [
     vessel: "Glossy black glass cube vase",
     image: img("/products/blue-horizon.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you", "new-home"],
   },
   {
     id: 30,
@@ -645,6 +700,7 @@ export const products: Product[] = [
     vessel: "Matching pair of two hexagon-faceted ceramic pots in dusty mauve and soft lavender (2 arrangements included)",
     image: img("/products/orchid-twins.jpg"),
     category: "signature",
+    occasions: ["anniversary", "new-home", "wedding"],
   },
   {
     id: 31,
@@ -667,6 +723,7 @@ export const products: Product[] = [
     vessel: "Loose hand-tied natural garden bouquet (hydration-wrapped, no vase included)",
     image: img("/products/wildflower-garden.jpg"),
     category: "bouquets",
+    occasions: ["birthday", "thank-you", "new-home"],
   },
   {
     id: 32,
@@ -687,6 +744,7 @@ export const products: Product[] = [
     vessel: "Square white ceramic cube pot with grey damask relief pattern",
     image: img("/products/elegant-white-roses.jpg"),
     category: "sympathy",
+    occasions: ["sympathy", "thank-you", "new-home"],
   },
   {
     id: 33,
@@ -708,6 +766,7 @@ export const products: Product[] = [
     vessel: "Hand-tied presentation bouquet in layered blush spun-fiber mesh floral wrap",
     image: img("/products/dahlia-dream.jpg"),
     category: "bouquets",
+    occasions: ["birthday", "romance", "anniversary"],
   },
   {
     id: 34,
@@ -730,6 +789,7 @@ export const products: Product[] = [
     vessel: "Round blush-pink ceramic pot with white studio accent",
     image: img("/products/orchid-elegance.jpg"),
     category: "signature",
+    occasions: ["anniversary", "birthday", "new-home", "thank-you"],
   },
   {
     id: 35,
@@ -750,6 +810,7 @@ export const products: Product[] = [
     vessel: "Rectangular rustic whitewashed natural wooden planter box",
     image: img("/products/daisy-garden-box.jpg"),
     category: "sympathy",
+    occasions: ["sympathy", "new-home", "thank-you"],
   },
   {
     id: 36,
@@ -772,6 +833,7 @@ export const products: Product[] = [
     vessel: "Round white diamond-faceted ceramic pot",
     image: img("/products/vibrant-garden.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you"],
   },
   {
     id: 37,
@@ -793,6 +855,7 @@ export const products: Product[] = [
     vessel: "Round white dimpled/honeycomb-textured ceramic pot",
     image: img("/products/pastel-bliss.jpg"),
     category: "everyday",
+    occasions: ["birthday", "thank-you", "new-home"],
   },
   {
     id: 38,
@@ -814,6 +877,7 @@ export const products: Product[] = [
     vessel: "Clear glass curved tulip/gathering vase",
     image: img("/products/rose-lily-romance.jpg"),
     category: "bouquets",
+    occasions: ["romance", "anniversary", "birthday"],
   },
   {
     id: 39,
@@ -835,6 +899,7 @@ export const products: Product[] = [
     vessel: "Low clear glass round bubble bowl vase",
     image: img("/products/rainbow-rose-mix.jpg"),
     category: "everyday",
+    occasions: ["birthday", "anniversary", "romance"],
     bestseller: true,
   },
 ];

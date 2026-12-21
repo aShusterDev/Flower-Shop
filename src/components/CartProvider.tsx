@@ -2,24 +2,28 @@
 
 import { createContext, useContext, useSyncExternalStore, ReactNode } from "react";
 import { Product } from "@/data/products";
+import { getSizeTier, SizeTierId } from "@/lib/brand";
 
-type CartItem = {
+export type CartItem = {
+  key: string; // `${product.id}:${size}`
   product: Product;
+  size: SizeTierId;
+  unitPrice: number;
   quantity: number;
 };
 
 type CartContextType = {
   items: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: number) => void;
-  updateQuantity: (productId: number, quantity: number) => void;
+  addToCart: (product: Product, size?: SizeTierId) => void;
+  removeFromCart: (itemKey: string) => void;
+  updateQuantity: (itemKey: string, quantity: number) => void;
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
-const STORAGE_KEY = "nord-and-petal-cart";
+const STORAGE_KEY = "nord-and-petal-cart-v2";
 const EMPTY_CART: CartItem[] = [];
 
 const listeners = new Set<() => void>();
@@ -81,31 +85,34 @@ function writeCart(next: CartItem[]) {
 export function CartProvider({ children }: { children: ReactNode }) {
   const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const addToCart = (product: Product) => {
+  const addToCart = (product: Product, size: SizeTierId = "standard") => {
+    const tier = getSizeTier(size);
+    const unitPrice = product.price + (product.fixedSize ? 0 : tier.delta);
+    const effectiveSize: SizeTierId = product.fixedSize ? "standard" : size;
+    const key = `${product.id}:${effectiveSize}`;
+
     const current = getSnapshot();
-    const existing = current.find((item) => item.product.id === product.id);
+    const existing = current.find((item) => item.key === key);
     const next = existing
       ? current.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+          item.key === key ? { ...item, quantity: item.quantity + 1 } : item
         )
-      : [...current, { product, quantity: 1 }];
+      : [...current, { key, product, size: effectiveSize, unitPrice, quantity: 1 }];
     writeCart(next);
   };
 
-  const removeFromCart = (productId: number) => {
-    const next = getSnapshot().filter((item) => item.product.id !== productId);
+  const removeFromCart = (itemKey: string) => {
+    const next = getSnapshot().filter((item) => item.key !== itemKey);
     writeCart(next);
   };
 
-  const updateQuantity = (productId: number, quantity: number) => {
+  const updateQuantity = (itemKey: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(itemKey);
       return;
     }
     const next = getSnapshot().map((item) =>
-      item.product.id === productId ? { ...item, quantity } : item
+      item.key === itemKey ? { ...item, quantity } : item
     );
     writeCart(next);
   };
@@ -114,7 +121,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) => sum + item.unitPrice * item.quantity,
     0
   );
 

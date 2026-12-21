@@ -26,9 +26,9 @@ export default function Navbar() {
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] tracking-[0.2em] uppercase">
           <span>Same-Day Calgary Delivery · Order by 2 PM</span>
           <span className="opacity-35 hidden sm:inline">|</span>
-          <span>Free Local Delivery Over ${BRAND.commerce.freeDeliveryThreshold}</span>
+          <span>Mahogany SE Delivery from ${BRAND.commerce.startingDeliveryFee}</span>
           <span className="opacity-35 hidden md:inline">|</span>
-          <span className="hidden md:inline">Studio Pickup During Open Hours</span>
+          <span className="hidden md:inline">Free Mahogany Pickup During Open Hours</span>
         </div>
       </div>
 

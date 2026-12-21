@@ -7,9 +7,9 @@ import {
   getProductBySlug,
   getProductsByCategory,
 } from "@/data/products";
-import AddToCartButton from "@/components/AddToCartButton";
+import ProductPurchasePanel from "@/components/ProductPurchasePanel";
 import ProductGrid from "@/components/ProductGrid";
-import { BRAND } from "@/lib/brand";
+import { BRAND, DELIVERY_ZONES } from "@/lib/brand";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -92,23 +92,15 @@ export default async function ProductPage({
           </div>
         </div>
 
-        {/* Product Details & Botanical Breakdown */}
+        {/* Product Details, Size Selector & Botanical Breakdown */}
         <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
           <div>
             <p className="text-[10px] tracking-[0.26em] uppercase text-sage mb-2">
               {categoryLabel}
             </p>
-            <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 border-b border-hairline">
-              <h1 className="font-display text-3xl sm:text-4xl font-normal text-pine tracking-tight">
-                {product.name}
-              </h1>
-              <p className="text-2xl font-normal text-pine tabular-nums">
-                ${product.price}.00{" "}
-                <span className="text-[11px] tracking-[0.18em] uppercase text-sage">
-                  CAD
-                </span>
-              </p>
-            </div>
+
+            {/* Interactive Size Tiers (Standard / Deluxe / Grand) + Live Price + Add to Bag */}
+            <ProductPurchasePanel product={product} />
 
             <p className="mt-6 text-[13.5px] text-sage leading-[1.9]">
               {product.details}
@@ -135,30 +127,31 @@ export default async function ProductPage({
               </div>
             </div>
 
-            <div className="mt-7">
-              <AddToCartButton product={product} />
-            </div>
-
-            {/* Fulfillment Summary */}
-            <div className="mt-8 pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12px]">
+            {/* Calgary Delivery Zones & Studio Pickup Summary */}
+            <div className="mt-7 pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12px]">
               <div className="border border-hairline p-4 bg-chalk">
                 <h3 className="text-[10px] tracking-[0.2em] uppercase text-pine font-medium mb-1.5">
-                  Calgary Delivery
+                  Calgary Delivery (From Mahogany)
                 </h3>
-                <p className="text-sage leading-relaxed">
-                  Same-day delivery before 2:00 PM during open hours. Free over $
-                  {BRAND.commerce.freeDeliveryThreshold} (otherwise $
-                  {BRAND.commerce.deliveryFee}).
-                </p>
+                <ul className="space-y-1 text-sage leading-relaxed">
+                  {DELIVERY_ZONES.map((z) => (
+                    <li key={z.id} className="flex justify-between gap-2">
+                      <span>{z.label}</span>
+                      <span className="text-pine tabular-nums">${z.fee}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="border border-hairline p-4 bg-chalk">
                 <h3 className="text-[10px] tracking-[0.2em] uppercase text-pine font-medium mb-1.5">
-                  Studio Pickup (Free)
+                  Mahogany Pickup (Free)
                 </h3>
                 <p className="text-sage leading-relaxed">
                   {BRAND.hours.weekdayLabel}
                   <br />
                   {BRAND.hours.sundayLabel}
+                  <br />
+                  <span className="text-[11px]">Same-day delivery before 2 PM</span>
                 </p>
               </div>
             </div>

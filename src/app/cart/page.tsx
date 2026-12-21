@@ -4,7 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCart } from "@/components/CartProvider";
-import { BRAND } from "@/lib/brand";
+import {
+  BRAND,
+  DELIVERY_ZONES,
+  DeliveryZoneId,
+  getDeliveryZone,
+  getSizeTier,
+} from "@/lib/brand";
 import { FulfillmentMode, getAvailableSchedule } from "@/lib/schedule";
 import {
   calculateCheckoutTotals,
@@ -16,8 +22,9 @@ export default function CartCheckoutPage() {
   const { items, removeFromCart, updateQuantity, clearCart, totalPrice, totalItems } =
     useCart();
 
-  // Fulfillment state (strictly limited to open hours)
+  // Fulfillment state (strictly limited to open hours + Calgary zones from Mahogany)
   const [mode, setMode] = useState<FulfillmentMode>("delivery");
+  const [deliveryZone, setDeliveryZone] = useState<DeliveryZoneId>("mahogany");
   const schedule = useMemo(() => getAvailableSchedule(mode, 10), [mode]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [selectedWindow, setSelectedWindow] = useState<string>("");
@@ -51,7 +58,8 @@ export default function CartCheckoutPage() {
   const [previewOrder, setPreviewOrder] = useState<SquareCheckoutPayload | null>(null);
   const [validationError, setValidationError] = useState("");
 
-  const totals = calculateCheckoutTotals(totalPrice, mode);
+  const activeZone = getDeliveryZone(deliveryZone);
+  const totals = calculateCheckoutTotals(totalPrice, mode, deliveryZone);
 
   const handleModeChange = (nextMode: FulfillmentMode) => {
     setMode(nextMode);
@@ -76,6 +84,8 @@ export default function CartCheckoutPage() {
     const payload: SquareCheckoutPayload = {
       fulfillment: {
         mode,
+        deliveryZone: mode === "delivery" ? deliveryZone : undefined,
+        deliveryZoneLabel: mode === "delivery" ? activeZone.label : undefined,
         date: activeDay?.isoDate || "",
         timeWindow: activeWindow,
         recipientName: mode === "pickup" ? recipientName || senderName : recipientName,
@@ -99,15 +109,13 @@ export default function CartCheckoutPage() {
         productId: i.product.id,
         slug: i.product.slug,
         name: i.product.name,
-        unitPriceCad: i.product.price,
+        size: i.size,
+        unitPriceCad: i.unitPrice,
         quantity: i.quantity,
       })),
       totals,
     };
 
-    // Ready for Square Web Payments SDK:
-    // Once NEXT_PUBLIC_SQUARE_APP_ID & LOCATION_ID are configured, tokenize card here
-    // and POST `payload` (with squareSourceId) to your Square payments endpoint.
     setPreviewOrder(payload);
   };
 
@@ -134,8 +142,8 @@ export default function CartCheckoutPage() {
             Your order details and open-hours{" "}
             <strong className="text-pine">
               {previewOrder.fulfillment.mode === "delivery"
-                ? "Calgary Delivery"
-                : "Studio Pickup"}
+                ? `Calgary Delivery (${previewOrder.fulfillment.deliveryZoneLabel})`
+                : "Mahogany Studio Pickup"}
             </strong>{" "}
             window are structured and ready to pass straight into Square&apos;s Payments
             API once your Square Application ID &amp; Location ID are connected.
@@ -148,8 +156,8 @@ export default function CartCheckoutPage() {
               </p>
               <p className="text-pine font-medium">
                 {previewOrder.fulfillment.mode === "delivery"
-                  ? "Local Calgary Delivery"
-                  : "Complimentary Studio Pickup"}
+                  ? previewOrder.fulfillment.deliveryZoneLabel
+                  : "Complimentary Mahogany Pickup"}
               </p>
               <p className="text-sage mt-0.5">
                 {previewOrder.fulfillment.date} · {previewOrder.fulfillment.timeWindow}
@@ -163,7 +171,9 @@ export default function CartCheckoutPage() {
                 ${previewOrder.totals.total.toFixed(2)} CAD
               </p>
               <p className="text-sage mt-0.5">
-                Includes ${previewOrder.totals.gst.toFixed(2)} AB GST (5%)
+                {BRAND.commerce.gstRate > 0
+                  ? `Includes $${previewOrder.totals.gst.toFixed(2)} AB GST`
+                  : "No GST applied (CRA Small Supplier)"}
               </p>
             </div>
           </div>
@@ -203,7 +213,7 @@ export default function CartCheckoutPage() {
           </h1>
           <p className="text-[13px] text-sage mb-8 leading-relaxed">
             Explore our handcrafted seasonal arrangements, bouquets, and orchid pieces for
-            Calgary delivery or open-hours studio pickup.
+            Calgary delivery or Mahogany studio pickup.
           </p>
           <Link
             href="/shop"
@@ -222,7 +232,7 @@ export default function CartCheckoutPage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-hairline">
         <div>
           <p className="text-[10px] tracking-[0.28em] uppercase text-sage mb-2">
-            Bag &amp; Checkout · Square Ready
+            Bag &amp; Checkout · Calgary Only
           </p>
           <h1 className="font-display text-3xl text-pine font-normal tracking-tight">
             Review &amp; Schedule Your Order
@@ -231,9 +241,9 @@ export default function CartCheckoutPage() {
         <div className="text-[11px] tracking-[0.15em] uppercase px-4 py-2 border border-hairline bg-mist text-pine">
           {totals.qualifiesForFreeDelivery
             ? mode === "pickup"
-              ? "Complimentary Studio Pickup Selected"
-              : "Free Local Calgary Delivery Unlocked ($100+)"
-            : `Add $${totals.amountToFreeDelivery.toFixed(0)} more for Free Calgary Delivery`}
+              ? "Complimentary Mahogany Studio Pickup"
+              : `Free ${activeZone.label} Delivery Unlocked ($${activeZone.freeThreshold}+)`
+            : `Add $${totals.amountToFreeDelivery.toFixed(0)} more for Free Delivery in ${activeZone.label}`}
         </div>
       </div>
 
@@ -241,13 +251,13 @@ export default function CartCheckoutPage() {
         onSubmit={handleSubmitOrder}
         className="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-chalk"
       >
-        {/* LEFT 7 COLUMNS — Delivery / Pickup, Gift Card, Sender, Square Payment Slot */}
+        {/* LEFT 7 COLUMNS — Delivery / Pickup, Calgary Zones, Gift Card, Sender, Square Payment Slot */}
         <div className="lg:col-span-7 divide-y divide-hairline lg:border-r border-hairline">
           {/* STEP 1: Delivery or Studio Pickup (Strictly Open Hours) */}
           <section className="p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-[11px] tracking-[0.22em] uppercase text-pine font-medium">
-                01 / Delivery or Studio Pickup
+                01 / Calgary Delivery or Mahogany Pickup
               </h2>
               <span className="text-[11px] text-sage">
                 Open Hours: {BRAND.hours.weekdayLabel} · {BRAND.hours.sundayLabel}
@@ -265,7 +275,7 @@ export default function CartCheckoutPage() {
                     : "bg-chalk text-sage hover:bg-mist hover:text-pine"
                 }`}
               >
-                Local Calgary Delivery
+                Calgary Delivery (From $10)
               </button>
               <button
                 type="button"
@@ -276,9 +286,54 @@ export default function CartCheckoutPage() {
                     : "bg-chalk text-sage hover:bg-mist hover:text-pine"
                 }`}
               >
-                Studio Pickup (Free)
+                Mahogany Pickup (Free)
               </button>
             </div>
+
+            {/* Calgary Delivery Zone Selector (Mahogany -> South/Central -> North NW/NE) */}
+            {mode === "delivery" && (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-[10px] tracking-[0.2em] uppercase text-sage">
+                    Select Calgary Delivery Area (Dispatched from Mahogany SE)
+                  </label>
+                  <span className="text-[10.5px] text-sage">Calgary city limits only</span>
+                </div>
+                <div className="grid grid-cols-1 gap-2">
+                  {DELIVERY_ZONES.map((zone) => {
+                    const selected = deliveryZone === zone.id;
+                    const freeNow = totalPrice >= zone.freeThreshold;
+                    return (
+                      <button
+                        type="button"
+                        key={zone.id}
+                        onClick={() => setDeliveryZone(zone.id)}
+                        className={`p-3.5 text-left border transition-colors cursor-pointer ${
+                          selected
+                            ? "bg-mist border-pine"
+                            : "bg-chalk border-hairline hover:bg-mist/40"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-medium text-pine tracking-wide">
+                            {zone.label}
+                          </span>
+                          <span className="text-[12px] font-medium text-pine tabular-nums">
+                            {freeNow ? "Free" : `$${zone.fee}.00`}
+                            <span className="text-[10px] font-normal text-sage ml-1.5">
+                              (Free ${zone.freeThreshold}+)
+                            </span>
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-sage mt-1 leading-snug">
+                          {zone.areas}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Date Picker Pills */}
             <div className="space-y-2.5">
@@ -410,7 +465,7 @@ export default function CartCheckoutPage() {
                       type="text"
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="T2P 1J9"
+                      placeholder="T3M 0X1"
                       className="w-full border border-hairline px-3.5 py-2.5 text-[13px] text-pine focus:outline-none focus:border-pine"
                     />
                   </div>
@@ -432,12 +487,12 @@ export default function CartCheckoutPage() {
             ) : (
               <div className="border border-hairline bg-mist p-5 space-y-2">
                 <p className="text-[11px] tracking-[0.18em] uppercase text-pine font-medium">
-                  Calgary Studio Pickup Instructions
+                  Mahogany SE Studio Pickup (Free)
                 </p>
                 <p className="text-[12.5px] text-sage leading-relaxed">
                   Your arrangement will be freshly finished, hydration-wrapped, and ready
-                  during your selected open-hours window. Exact Calgary studio pickup
-                  address and ready notification are emailed immediately upon confirmation.
+                  during your selected open-hours window in Mahogany, SE Calgary. Exact
+                  pickup address and ready notification are emailed upon confirmation.
                 </p>
               </div>
             )}
@@ -598,74 +653,77 @@ export default function CartCheckoutPage() {
             </div>
 
             <div className="divide-y divide-hairline">
-              {items.map((item) => (
-                <div key={item.product.id} className="flex gap-4 py-5">
-                  <Link
-                    href={`/product/${item.product.slug}`}
-                    className="zoom-frame relative w-20 h-20 shrink-0 border border-hairline bg-chalk"
-                  >
-                    <Image
-                      src={item.product.image}
-                      alt={item.product.name}
-                      fill
-                      loading="lazy"
-                      decoding="async"
-                      sizes="80px"
-                      className="zoom-img object-cover"
-                    />
-                  </Link>
+              {items.map((item) => {
+                const sizeLabel = getSizeTier(item.size).label;
+                return (
+                  <div key={item.key} className="flex gap-4 py-5">
+                    <Link
+                      href={`/product/${item.product.slug}`}
+                      className="zoom-frame relative w-20 h-20 shrink-0 border border-hairline bg-chalk"
+                    >
+                      <Image
+                        src={item.product.image}
+                        alt={item.product.name}
+                        fill
+                        loading="lazy"
+                        decoding="async"
+                        sizes="80px"
+                        className="zoom-img object-cover"
+                      />
+                    </Link>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        href={`/product/${item.product.slug}`}
-                        className="text-[13px] font-medium text-pine hover:text-sage transition-colors"
-                      >
-                        {item.product.name}
-                      </Link>
-                      <span className="text-[13px] font-medium text-pine tabular-nums">
-                        ${(item.product.price * item.quantity).toFixed(2)}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-sage mt-0.5">
-                      ${item.product.price}.00 each
-                    </p>
-
-                    <div className="flex items-center gap-3 mt-3">
-                      <div className="inline-flex items-center border border-hairline bg-chalk">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(item.product.id, item.quantity - 1)
-                          }
-                          className="px-2.5 py-1 text-[12px] text-sage hover:text-pine cursor-pointer"
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={`/product/${item.product.slug}`}
+                          className="text-[13px] font-medium text-pine hover:text-sage transition-colors"
                         >
-                          &minus;
-                        </button>
-                        <span className="px-2.5 py-1 text-[12px] text-pine tabular-nums">
-                          {item.quantity}
+                          {item.product.name}
+                        </Link>
+                        <span className="text-[13px] font-medium text-pine tabular-nums">
+                          ${(item.unitPrice * item.quantity).toFixed(2)}
                         </span>
+                      </div>
+                      <p className="text-[11px] text-sage mt-0.5">
+                        {!item.product.fixedSize && `${sizeLabel} · `}${item.unitPrice}.00 each
+                      </p>
+
+                      <div className="flex items-center gap-3 mt-3">
+                        <div className="inline-flex items-center border border-hairline bg-chalk">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(item.key, item.quantity - 1)
+                            }
+                            className="px-2.5 py-1 text-[12px] text-sage hover:text-pine cursor-pointer"
+                          >
+                            &minus;
+                          </button>
+                          <span className="px-2.5 py-1 text-[12px] text-pine tabular-nums">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(item.key, item.quantity + 1)
+                            }
+                            className="px-2.5 py-1 text-[12px] text-sage hover:text-pine cursor-pointer"
+                          >
+                            +
+                          </button>
+                        </div>
                         <button
                           type="button"
-                          onClick={() =>
-                            updateQuantity(item.product.id, item.quantity + 1)
-                          }
-                          className="px-2.5 py-1 text-[12px] text-sage hover:text-pine cursor-pointer"
+                          onClick={() => removeFromCart(item.key)}
+                          className="text-[10px] tracking-[0.16em] uppercase text-sage hover:text-pine cursor-pointer"
                         >
-                          +
+                          Remove
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => removeFromCart(item.product.id)}
-                        className="text-[10px] tracking-[0.16em] uppercase text-sage hover:text-pine cursor-pointer"
-                      >
-                        Remove
-                      </button>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -677,16 +735,20 @@ export default function CartCheckoutPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-sage">
-                {mode === "pickup" ? "Studio Pickup" : "Calgary Delivery"}
+                {mode === "pickup" ? "Mahogany Pickup" : activeZone.label}
               </span>
               <span className="text-pine tabular-nums">
                 {totals.deliveryFee === 0 ? "Free" : `$${totals.deliveryFee.toFixed(2)}`}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-sage">Alberta GST (5%)</span>
-              <span className="text-pine tabular-nums">${totals.gst.toFixed(2)}</span>
-            </div>
+            {BRAND.commerce.gstRate > 0 && (
+              <div className="flex justify-between">
+                <span className="text-sage">
+                  Alberta GST ({Math.round(BRAND.commerce.gstRate * 100)}%)
+                </span>
+                <span className="text-pine tabular-nums">${totals.gst.toFixed(2)}</span>
+              </div>
+            )}
             <div className="flex justify-between pt-4 mt-2 border-t border-hairline text-[15px] font-medium text-pine">
               <span className="text-[11px] tracking-[0.2em] uppercase self-center">
                 Total (CAD)
