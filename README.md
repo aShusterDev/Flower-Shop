@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="public/brand/logo-sage.svg" alt="Nord &amp; Petal — Botanical Studio · Calgary" width="140" />
+</p>
 
-## Getting Started
+<h1 align="center">Nord &amp; Petal</h1>
 
-First, run the development server:
+<p align="center">
+  <em>Modern botanical arrangements handcrafted in Calgary by Nadya.</em><br />
+  <a href="https://ashusterdev.github.io/Flower-Shop/">Visit the Live Storefront &rarr;</a>
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### About the Studio
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Nord &amp; Petal** is a boutique floral studio based in Mahogany, SE Calgary, blending Scandinavian architectural restraint with fresh seasonal floristry. Every arrangement is composed individually by hand—pairing sculptural stems, curated vessels, and quiet visual clarity for everyday spaces, celebrations, weddings, and sympathy tributes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Storefront Highlights
 
-## Learn More
+- **Nordic Conservatory Aesthetic** — Minimalist gallery grid, Botanical Sage (`#5E6E64`) identity, deep forest pine typography, and fluid full-image arrangement viewing.
+- **Curated Catalog** — 39 handcrafted designs spanning Signature Arrangements, Fresh Bouquets, Everyday Collection, Seasonal, Sympathy &amp; Condolences, and Weddings &amp; Events, filterable by collection, occasion, or flower variety.
+- **Flexible Size Tiers** — Standard, Deluxe, and Grand sizing options on arrangements with live pricing.
+- **Calgary Delivery &amp; Mahogany Pickup** — Distance-based Calgary delivery zones dispatched from Mahogany SE alongside complimentary scheduled studio pickup strictly within open studio hours.
+- **Square-Ready Checkout** — Structured end-to-end checkout flow with handwritten enclosure cards and a plug-in-ready Square Web Payments SDK integration layer.
 
-To learn more about Next.js, take a look at the following resources:
+### Built With
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js &middot; React &middot; TypeScript &middot; Tailwind CSS
