@@ -70,7 +70,7 @@ export const products: Product[] = [
     vessel: "Glossy dark espresso square cube wrapped with red-and-white glitter heart ribbon",
     image: img("/products/ruby-romance.jpg"),
     category: "signature",
-    occasions: ["romance", "anniversary", "birthday"],
+    occasions: ["romance", "anniversary", "birthday", "holiday"],
     featured: true,
   },
   {
@@ -115,7 +115,7 @@ export const products: Product[] = [
     vessel: "Satin white fluted/pleated round ceramic bowl",
     image: img("/products/pure-grace.jpg"),
     category: "sympathy",
-    occasions: ["sympathy", "new-home", "thank-you"],
+    occasions: ["sympathy", "new-home", "thank-you", "holiday"],
     featured: true,
   },
   {
@@ -247,7 +247,7 @@ export const products: Product[] = [
     vessel: "Low sleek rectangular silver-white ceramic trough (optional celebration pick available on request)",
     image: img("/products/white-serenity.jpg"),
     category: "signature",
-    occasions: ["birthday", "new-home", "anniversary", "sympathy"],
+    occasions: ["birthday", "new-home", "anniversary", "sympathy", "holiday"],
   },
   {
     id: 10,
@@ -269,7 +269,7 @@ export const products: Product[] = [
     vessel: "Glossy white ceramic cylinder pot with metallic gold geometric rim",
     image: img("/products/ivory-burgundy.jpg"),
     category: "signature",
-    occasions: ["anniversary", "new-home", "thank-you", "birthday"],
+    occasions: ["anniversary", "new-home", "thank-you", "birthday", "holiday"],
     featured: true,
   },
   {
@@ -377,7 +377,7 @@ export const products: Product[] = [
     vessel: "Clear glass bowl vase on a fluted metallic silver pedestal foot",
     image: img("/products/grand-garden-vase.jpg"),
     category: "signature",
-    occasions: ["anniversary", "new-home", "birthday"],
+    occasions: ["anniversary", "new-home", "birthday", "holiday"],
   },
   {
     id: 16,
@@ -571,7 +571,7 @@ export const products: Product[] = [
     vessel: "Glossy white ceramic pot with metallic gold geometric rim band",
     image: img("/products/green-orchid-luxe.jpg"),
     category: "signature",
-    occasions: ["anniversary", "new-home", "thank-you"],
+    occasions: ["anniversary", "new-home", "thank-you", "holiday"],
   },
   {
     id: 25,
@@ -616,7 +616,7 @@ export const products: Product[] = [
     vessel: "Deep ruby-red hobnail (studded) textured glass vase",
     image: img("/products/exotic-orchid-vase.jpg"),
     category: "signature",
-    occasions: ["anniversary", "romance", "birthday"],
+    occasions: ["anniversary", "romance", "birthday", "holiday"],
   },
   {
     id: 27,
@@ -919,4 +919,34 @@ export function getFeaturedProducts(): Product[] {
 
 export function getBestsellers(): Product[] {
   return products.filter((p) => p.bestseller);
+}
+
+const CHRISTMAS_SLUGS = [
+  "christmas-cottage",
+  "ruby-romance",
+  "exotic-orchid-vase",
+  "ivory-burgundy",
+];
+
+const NEW_YEAR_SLUGS = [
+  "ivory-burgundy",
+  "green-orchid-luxe",
+  "pure-grace",
+  "white-serenity",
+  "grand-garden-vase",
+  "ranunculus-blush",
+  "lady-face-vase",
+  "orchid-twins",
+];
+
+export function getChristmasProducts(): Product[] {
+  return CHRISTMAS_SLUGS.map((slug) => getProductBySlug(slug)).filter(
+    (p): p is Product => Boolean(p)
+  );
+}
+
+export function getNewYearProducts(): Product[] {
+  return NEW_YEAR_SLUGS.map((slug) => getProductBySlug(slug)).filter(
+    (p): p is Product => Boolean(p)
+  );
 }

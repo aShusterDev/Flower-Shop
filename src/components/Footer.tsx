@@ -5,6 +5,21 @@ import { BRAND } from "@/lib/brand";
 export default function Footer() {
   return (
     <footer className="bg-mist border-t border-hairline mt-auto">
+      {/* Subtle Festive Winter Greeting Banner */}
+      <div className="bg-[#13221A] text-chalk border-b border-champagne/20">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-3 text-[10.5px] tracking-[0.2em] uppercase">
+          <span className="text-champagne">
+            ❄ Merry Christmas &amp; Happy New Year from {BRAND.name}
+          </span>
+          <Link
+            href="/holiday"
+            className="text-white/85 hover:text-champagne transition-colors"
+          >
+            Explore Holiday Collection →
+          </Link>
+        </div>
+      </div>
+
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         {/* Exposed Architectural 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 border-x border-hairline bg-chalk">
@@ -24,11 +39,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               {[
+                { href: "/holiday", label: "Christmas & New Year Special" },
                 { href: "/shop", label: "All Arrangements" },
                 { href: "/shop?category=signature", label: "Signature Arrangements" },
                 { href: "/shop?category=bouquets", label: "Fresh Bouquets" },
                 { href: "/shop?category=seasonal", label: "Seasonal" },
-                { href: "/shop?category=everyday", label: "Everyday Collection" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

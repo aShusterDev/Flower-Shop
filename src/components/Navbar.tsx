@@ -7,9 +7,12 @@ import { useCart } from "./CartProvider";
 import BrandLogo from "./BrandLogo";
 import { BRAND } from "@/lib/brand";
 
-const NAV_LINKS = [
+const LEFT_LINKS = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop?category=signature", label: "Signature" },
+  { href: "/holiday", label: "❄ Christmas & New Year", highlight: true },
+];
+
+const RIGHT_LINKS = [
   { href: "/shop?category=wedding", label: "Weddings" },
   { href: "/about", label: "About Nadya" },
 ];
@@ -21,14 +24,21 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 bg-chalk border-b border-hairline">
-      {/* Nordic Conservatory Top Utility Strip */}
-      <div className="bg-pine text-chalk px-4 py-2 text-center">
+      {/* Festive Nordic Winter Top Utility Strip */}
+      <div className="bg-gradient-to-r from-[#13221A] via-[#1C2F24] to-[#13221A] text-chalk px-4 py-2 text-center border-b border-champagne/20">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] tracking-[0.2em] uppercase">
-          <span>Same-Day Calgary Delivery · Order by 2 PM</span>
+          <Link
+            href="/holiday"
+            className="text-champagne hover:text-white transition-colors font-medium"
+          >
+            ❄ Christmas &amp; New Year Special · Red Cottage &amp; Winter Whites →
+          </Link>
           <span className="opacity-35 hidden sm:inline">|</span>
-          <span>Mahogany SE Delivery from ${BRAND.commerce.startingDeliveryFee}</span>
+          <span className="hidden sm:inline text-white/85">
+            Mahogany Delivery from ${BRAND.commerce.startingDeliveryFee}
+          </span>
           <span className="opacity-35 hidden md:inline">|</span>
-          <span className="hidden md:inline">Free Mahogany Pickup During Open Hours</span>
+          <span className="hidden md:inline text-white/85">Same-Day Delivery Before 2 PM</span>
         </div>
       </div>
 
@@ -36,15 +46,21 @@ export default function Navbar() {
       <nav className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="flex items-center justify-between h-[68px] relative">
           {/* Left Navigation */}
-          <div className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.slice(0, 2).map((link) => {
+          <div className="hidden lg:flex items-center gap-6">
+            {LEFT_LINKS.map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[11px] tracking-[0.18em] uppercase transition-colors ${
-                    active ? "text-pine font-medium" : "text-sage hover:text-pine"
+                  className={`text-[11px] tracking-[0.17em] uppercase transition-colors ${
+                    link.highlight
+                      ? active
+                        ? "text-berry font-medium border-b border-berry pb-0.5"
+                        : "text-berry font-medium hover:text-pine"
+                      : active
+                      ? "text-pine font-medium"
+                      : "text-sage hover:text-pine"
                   }`}
                 >
                   {link.label}
@@ -64,14 +80,14 @@ export default function Navbar() {
 
           {/* Right Navigation + Bag */}
           <div className="flex items-center gap-2 sm:gap-6 shrink-0">
-            <div className="hidden lg:flex items-center gap-7">
-              {NAV_LINKS.slice(2).map((link) => {
+            <div className="hidden lg:flex items-center gap-6">
+              {RIGHT_LINKS.map((link) => {
                 const active = pathname === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`text-[11px] tracking-[0.18em] uppercase transition-colors ${
+                    className={`text-[11px] tracking-[0.17em] uppercase transition-colors ${
                       active ? "text-pine font-medium" : "text-sage hover:text-pine"
                     }`}
                   >
@@ -93,6 +109,7 @@ export default function Navbar() {
                 strokeWidth={1.35}
                 stroke="currentColor"
                 className="w-4 h-4"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -108,6 +125,7 @@ export default function Navbar() {
 
             {/* Mobile Toggle */}
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 border border-hairline text-pine hover:bg-mist transition-colors"
               aria-label="Toggle navigation menu"
@@ -130,14 +148,22 @@ export default function Navbar() {
           <div className="lg:hidden border-t border-hairline py-6 space-y-4">
             {[
               { href: "/", label: "Home" },
-              ...NAV_LINKS,
+              { href: "/holiday", label: "❄ Christmas & New Year Special", highlight: true },
+              { href: "/shop", label: "Shop All Arrangements" },
+              { href: "/shop?category=signature", label: "Signature Collection" },
+              { href: "/shop?category=wedding", label: "Weddings & Events" },
+              { href: "/about", label: "About Nadya" },
               { href: "/cart", label: `Bag & Checkout (${totalItems})` },
             ].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-[12px] tracking-[0.18em] uppercase text-pine hover:text-sage transition-colors py-1"
+                className={`block text-[12px] tracking-[0.18em] uppercase transition-colors py-1 ${
+                  item.highlight
+                    ? "text-[#8C2D2D] font-medium"
+                    : "text-pine hover:text-sage"
+                }`}
               >
                 {item.label}
               </Link>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Option 04 — Nordic Conservatory Palette */
+  /* Option 04 — Nordic Conservatory Palette + Holiday Accents */
   --color-chalk: #ffffff;
   --color-mist: #f2f5f2;
   --color-mist-deep: #e5ece6;
@@ -10,6 +10,10 @@
   --color-pine-hover: #24382d;
   --color-sage: #5e6e64;
   --color-sage-dark: #4b5a51;
+  --color-berry: #8c2626;
+  --color-berry-dark: #6f1d1d;
+  --color-champagne: #dfc79f;
+  --color-winter-cream: #faf7f2;
 
   --font-sans: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Futura", "Avenir Next", "Century Gothic", "Helvetica Neue", sans-serif;
@@ -82,6 +86,34 @@ html {
   animation: fadeIn 180ms ease-out;
 }
 
+/* Gentle GPU-only Nordic snowfall drift */
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), 108vh, 0) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  position: absolute;
+  top: -16px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .zoom-img {
     transition: none;
@@ -92,5 +124,8 @@ html {
   }
   .animate-fade-in {
     animation: none;
+  }
+  .snowflake-particle {
+    display: none;
   }
 }
